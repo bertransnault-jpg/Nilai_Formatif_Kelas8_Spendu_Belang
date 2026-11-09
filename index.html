@@ -44,7 +44,7 @@
           <i class="fa-solid fa-file-invoice"></i> Rekap Guru
         </button>
         <button onclick="eksporExcel()" class="bg-amber-600 hover:bg-amber-500 text-slate-900 font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow transition">
-          <i class="fa-solid fa-file-excel"></i> Ekspor CSV
+          <i class="fa-solid fa-file-excel"></i> Ekspor Excel
         </button>
       </div>
     </div>
@@ -439,6 +439,30 @@
 
   <!-- SCRIPT LOGIC FIREBASE & APLIKASI -->
   <script type="module">
+    // Proteksi Blokir Klik Kanan & Pintasan Developer (Ctrl+U, F12, dll)
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12') {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
